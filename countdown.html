@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Countdown</title>
+</head>
+<body>
+
+    <h2>Event Countdown & Duration Calculator</h2>
+
+    <label>Today's Date:</label>
+    <input type="date" id="today">
+    <br><br>
+
+    <label>Event Date:</label>
+    <input type="date" id="event">
+    <br><br>
+
+    <button onclick="calculate()">Calculate Remaining Time</button>
+
+    <br><br>
+
+    <div id="result"></div>
+
+    <script>
+
+        function calculate() {
+
+            let today = new Date(document.getElementById("today").value);
+            let event = new Date(document.getElementById("event").value);
+
+            let todayTime = today.getTime();
+            let eventTime = event.getTime();
+
+            let difference = eventTime - todayTime;
+
+            let seconds = difference / 1000;
+            let minutes = seconds / 60;
+            let hours = minutes / 60;
+            let days = hours / 24;
+            let months = days / 30;
+            let years = days / 365;
+
+            document.getElementById("result").innerHTML =
+                "<b>Remaining Time:</b><br><br>" +
+                "Milliseconds: " + difference + "<br>" +
+                "Seconds: " + seconds + "<br>" +
+                "Minutes: " + minutes + "<br>" +
+                "Hours: " + hours + "<br>" +
+                "Days: " + days + "<br>" +
+                "Months: " + months.toFixed(2) + "<br>" +
+                "Years: " + years.toFixed(2);
+
+        }
+
+    </script>
+
+</body>
+</html>
